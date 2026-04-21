@@ -1,0 +1,23 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "title": "Test Product",
+      "thumbnail": "https://via.placeholder.com/150",
+      "price": 100
+    },
+    {
+      "title": "R",
+      "price": "50",
+      "thumbnail": "mm",
+      "id": "21PkqFBJyRk"
+    },
+    {
+      "title": "TTT",
+      "price": "",
+      "thumbnail": "",
+      "id": "OBknU6dOBb4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
