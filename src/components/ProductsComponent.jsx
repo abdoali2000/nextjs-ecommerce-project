@@ -2,17 +2,23 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import { Autoplay } from "swiper/modules";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 
 const ProductsComponent = ({ products }) => {
   const router = useRouter();
 
-  const [localProducts, setLocalProducts] = useState([]);
+  // Initialize with props data to match SSR and client render
+  const [localProducts, setLocalProducts] = useState(products?.products || []);
   const [selectedCategory, setSelectedCategory] = useState("all");
 
+  // Update only if products prop changes (e.g., refetch from API)
   useEffect(() => {
-    setLocalProducts(products?.products || []);
-  }, [products]);
+    if (products?.products) {
+      setLocalProducts(products.products);
+    }
+  }, [products?.products]);
 
   const handleDelete = async (id) => {
     try {
@@ -66,63 +72,151 @@ const ProductsComponent = ({ products }) => {
       </div>
 
       {/* SWIPER */}
-      <Swiper
-        modules={[Autoplay]}
-        spaceBetween={20}
-        slidesPerView={3}
-        loop={true}
-        autoplay={{
-          delay: 2000,
-          disableOnInteraction: false,
-        }}
-      >
-        {filteredProducts.map((r) => (
-          <SwiperSlide key={r.id}>
-            <div className="card h-100 shadow-sm">
+      <div className="swiper-container">
+        <Swiper
+          modules={[Autoplay, Navigation, Pagination]}
+          spaceBetween={20}
+          slidesPerView={3}
+          loop={true}
+          autoplay={{
+            delay: 2000,
+            disableOnInteraction: false,
+          }}
+          navigation={true}
+          pagination={{
+            clickable: true,
+            dynamicBullets: true,
+          }}
+          breakpoints={{
+            320: {
+              slidesPerView: 1,
+              spaceBetween: 10,
+            },
+            768: {
+              slidesPerView: 2,
+              spaceBetween: 15,
+            },
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 20,
+            },
+          }}
+        >
+          {localProducts.map((r) => (
+            <SwiperSlide key={r.id}>
+              <div className="card h-100 shadow-sm">
 
-              <img
-                src={r.thumbnail}
-                className="card-img-top"
-                style={{ height: "200px", objectFit: "cover" }}
-              />
+                <img
+                  src={r.thumbnail}
+                  className="card-img-top"
+                  style={{ height: "200px", objectFit: "cover" }}
+                  alt={r.title}
+                />
 
-              <div className="card-body">
+                <div className="card-body">
 
-                <h5 className="mb-3">{r.title}</h5>
+                  <h5 className="mb-3">{r.title}</h5>
 
-                <div className="d-flex gap-2 flex-wrap">
+                  <div className="d-flex gap-2 flex-wrap">
 
-                  <button
-                    className="btn btn-primary btn-sm"
-                    onClick={() => router.push(`/products/${r.id}`)}
-                  >
-                    See More
-                  </button>
+                    <button
+                      className="btn btn-primary btn-sm"
+                      onClick={() => router.push(`/products/${r.id}`)}
+                    >
+                      See More
+                    </button>
 
-                  <button
-                    className="btn btn-danger btn-sm"
-                    onClick={() => handleDelete(r.id)}
-                  >
-                    Delete
-                  </button>
+                    <button
+                      className="btn btn-danger btn-sm"
+                      onClick={() => handleDelete(r.id)}
+                    >
+                      Delete
+                    </button>
 
-                  <button
-                    className="btn btn-warning btn-sm"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      router.push(`/edit/${r.id}`);
-                    }}
-                  >
-                    Edit
-                  </button>
+                    <button
+                      className="btn btn-warning btn-sm"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        router.push(`/edit/${r.id}`);
+                      }}
+                    >
+                      Edit
+                    </button>
+
+                  </div>
 
                 </div>
-
               </div>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+
+      <style jsx>{`
+        .swiper-container {
+          position: relative;
+          padding: 20px 0;
+        }
+
+        :global(.swiper) {
+          width: 100%;
+          height: auto;
+          padding-bottom: 50px;
+        }
+
+        :global(.swiper-slide) {
+          height: auto;
+          display: flex;
+          align-items: stretch;
+        }
+
+        :global(.swiper-button-next),
+        :global(.swiper-button-prev) {
+          background: white;
+          border-radius: 50%;
+          width: 50px;
+          height: 50px;
+          top: 50%;
+          transform: translateY(-50%);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+          z-index: 10;
+        }
+
+        :global(.swiper-button-next:after),
+        :global(.swiper-button-prev:after) {
+          font-size: 20px;
+          color: #333;
+          font-weight: bold;
+        }
+
+        :global(.swiper-pagination) {
+          bottom: 0;
+          display: flex;
+          justify-content: center;
+          gap: 8px;
+        }
+
+        :global(.swiper-pagination-bullet) {
+          background: #ccc;
+          opacity: 1;
+          border-radius: 50%;
+          width: 8px;
+          height: 8px;
+          margin: 0 4px;
+        }
+
+        :global(.swiper-pagination-bullet-active) {
+          background: #333;
+        }
+
+        @media (max-width: 768px) {
+          :global(.swiper-button-next),
+          :global(.swiper-button-prev) {
+            width: 40px;
+            height: 40px;
+          }
+        }
+      `}</style>
 
     </div>
   );

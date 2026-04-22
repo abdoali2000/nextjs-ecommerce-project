@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 const AboutUsComponent = () => {
   return (
@@ -27,7 +28,10 @@ const AboutUsComponent = () => {
 
           {/* Image Section */}
           <div className="col-md-6 text-center mt-4 mt-md-0">
-            <img
+            <Image
+             width={50} 
+
+  height={80}
               src="/about-us.jpg"
               alt="About us"
               className="img-fluid rounded shadow"

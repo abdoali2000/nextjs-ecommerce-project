@@ -8,6 +8,7 @@ import { useEffect } from "react";
 
 export default function App({ Component, pageProps }) {
   useEffect(() => {
+    // Dynamically import Bootstrap JS only on client side to avoid "document is not defined"
     import("bootstrap/dist/js/bootstrap.min.js");
   }, []);
 
