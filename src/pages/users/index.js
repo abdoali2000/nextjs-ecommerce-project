@@ -5,8 +5,8 @@ import React from "react";
 const index = () => {
   return (
     <div>
-      {/* <UsersComponent /> */}
-      <UsersSWR />
+      <UsersComponent />
+      {/* <UsersSWR /> */}
     </div>
   );
 };

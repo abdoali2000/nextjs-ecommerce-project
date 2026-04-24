@@ -1,10 +1,24 @@
 import React from "react";
 import { useRouter } from "next/router";
 import Image from "next/image";
+import { signIn, useSession } from "next-auth/react";
+import Link from "next/link";
 
 
 const HomeComponent = () => {
   const router = useRouter();
+
+  const {data: session} = useSession()
+
+  if(!session) {
+    return(
+      <>
+      <h1>Home Page</h1>
+      <Link href="/api/auth/signin" onClick={signIn} className="btn btn-dark">Sing In </Link>
+      </>
+    )
+
+  }
 
   return (
     <div className="home">
